@@ -6,6 +6,7 @@ module.exports = async function handler(req, res) {
   try {
     await ensureSchema(sql);
     if (req.method === 'GET') {
+      res.setHeader('Cache-Control', 'no-store, max-age=0');
       const rows = await sql`SELECT data FROM loamlab_jobs ORDER BY created_at, id`;
       return res.status(200).json(rows.map(row => row.data));
     }

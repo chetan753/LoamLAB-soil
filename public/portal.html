@@ -95,11 +95,210 @@ html body nav,html body nav *{color:#000000!important;-webkit-text-fill-color:#0
 .signin-story{max-width:460px;align-self:center;padding:18px 8px}.signin-photo{display:block;width:100%;height:210px;object-fit:cover;border-radius:16px;border:1px solid var(--line);filter:saturate(.92) contrast(1.06)}.signin-story .kicker{display:block;margin-top:18px;font-size:.78rem;letter-spacing:.13em;font-weight:600;color:#596e36}.signin-story h2{font:500 clamp(2rem,3vw,3rem)/1.05 Fraunces,Georgia,serif;max-width:12ch;margin:10px 0;color:#000}.signin-story p{max-width:38ch;color:#4a3725;line-height:1.5}.signin-journey{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}.signin-journey div{display:grid;gap:5px}.signin-journey b{font-size:.74rem;color:#627b3e}.signin-journey span{font-weight:600;font-size:.9rem}.signin-journey small{font-size:.74rem;line-height:1.3;color:#4a3725}@media(max-width:900px){#v-signin .signin-story{display:none}}
 body :is(nav ul a,label,.err,.note,.pn span,.sum dl,.meta,.stages div,.rd .t span small,.tag,.rd small,.jobmeta,.status-pill,.job-steps span){font-size:16px!important}
 </style>
+<style>
+/* LoamLab shared navigation — used by index.html and portal.html.
+   Floating glass pill, segmented links, lime active tab, compact on scroll. */
+
+html body nav {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(1160px, calc(100% - 24px));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 8px 7px 14px;
+  border: 1px solid rgba(48, 53, 38, .13);
+  border-radius: 999px;
+  background: rgba(251, 248, 240, .74);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 10px 32px rgba(48, 53, 38, .10);
+  transition: box-shadow .3s ease, background .3s ease, top .3s ease, padding .3s ease;
+}
+html body nav.nav-scrolled {
+  top: 6px;
+  background: rgba(251, 248, 240, .9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 14px 38px rgba(48, 53, 38, .18);
+}
+
+/* brand */
+html body nav .logo { font-size: 1.25rem; letter-spacing: -.01em; gap: 9px; flex: none; }
+html body nav .brand-mark { width: 32px; height: 32px; border-radius: 10px; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+html body nav .logo:hover .brand-mark { transform: rotate(-8deg) scale(1.06); }
+html body nav .logo b { font-weight: 700; }
+
+/* links: segmented control */
+html body nav ul {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  margin: 0;
+  list-style: none;
+  border-radius: 999px;
+  background: rgba(48, 53, 38, .06);
+}
+html body nav ul a,
+html body nav ul button.nav-signout {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font: 500 .9rem/1.2 "DM Sans", system-ui, sans-serif;
+  white-space: nowrap;
+  transition: background .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+html body nav ul a:hover,
+html body nav ul button.nav-signout:hover { background: rgba(48, 53, 38, .09); }
+html body nav ul a.on,
+html body nav ul a.active {
+  background: var(--acc) !important;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(163, 217, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+html body nav ul button.nav-signout { border: 0; cursor: pointer; background: transparent; font-size: 16px !important; }
+html body nav a:focus-visible,
+html body nav button:focus-visible { outline: 2px solid #26351a; outline-offset: 2px; }
+
+/* right-hand actions (home page) */
+html body nav .navr { display: flex; align-items: center; gap: 6px; flex: none; }
+html body nav .navr .btn { padding: 9px 18px; font-size: .88rem; border-radius: 999px; }
+html body nav .navr .btn:not(.p) { border-color: transparent; }
+html body nav .navr .btn:not(.p):hover { background: rgba(48, 53, 38, .08); border-color: transparent; }
+html body nav .navr .btn.p {
+  box-shadow: 0 4px 14px rgba(163, 217, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .45);
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+html body nav .navr .btn.p:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(163, 217, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .45); }
+
+/* mobile menu button (home page only) */
+.nav-toggle { display: none; }
+
+@media (max-width: 900px) {
+  html body nav { padding: 6px 6px 6px 10px; gap: 8px; }
+  html body nav .logo { display: inline-flex; }
+  html body nav .logo > span { display: none; }
+  html body nav ul a,
+  html body nav ul button.nav-signout { padding: 7px 11px; font-size: .84rem; }
+
+  /* home page: links collapse into a dropdown panel */
+  html body nav.nav-collapsible { flex-wrap: nowrap; }
+  html body nav.nav-collapsible .logo > span { display: inline; }
+  html body nav.nav-collapsible ul {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid rgba(48, 53, 38, .13);
+    border-radius: 22px;
+    background: rgba(251, 248, 240, .96);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 18px 44px rgba(48, 53, 38, .2);
+  }
+  html body nav.nav-collapsible.open ul { display: flex; animation: navdrop .25s cubic-bezier(.2, .7, .2, 1); }
+  html body nav.nav-collapsible ul a { padding: 12px 16px; font-size: .98rem; }
+  html body nav.nav-collapsible .navr { margin-left: auto; }
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(48, 53, 38, .07);
+    cursor: pointer;
+    flex: none;
+  }
+  .nav-toggle span { display: block; height: 2px; border-radius: 2px; background: #000; transition: transform .3s ease, opacity .2s ease; }
+  nav.open .nav-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+  nav.open .nav-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+}
+@media (max-width: 560px) {
+  html body nav ul { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  html body nav ul::-webkit-scrollbar { display: none; }
+  html body nav ul li { flex: none; }
+  html body nav:not(.nav-collapsible):not(.x) ul a,
+  html body nav:not(.nav-collapsible):not(.x) ul button.nav-signout { padding: 7px 9px; font-size: 14px !important; }
+  html body nav .navr .btn:not(.p) { display: none; }
+  html body nav .navr .btn.p { padding: 8px 14px; font-size: .82rem; }
+  html body nav ul a,
+  html body nav ul button.nav-signout { padding: 7px 9px; font-size: .8rem; }
+}
+@media (max-width: 420px) {
+  html body nav:not(.nav-collapsible) { gap: 6px; padding: 5px 5px 5px 8px; }
+  html body nav:not(.nav-collapsible):not(.x) ul a,
+  html body nav:not(.nav-collapsible):not(.x) ul button.nav-signout { padding: 6px 7px; font-size: 13px !important; }
+  html body nav:not(.nav-collapsible) ul { padding: 3px; }
+}
+@keyframes navdrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html body nav, html body nav * { transition: none !important; animation: none !important; }
+}
+<style>
+/* ---- welcome (sign-in) card ---- */
+html body #v-signin .card.welcome-card{position:relative;overflow:hidden;padding:34px 34px 28px;border-radius:28px;border:1px solid rgba(48,53,38,.12);background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(251,248,240,.94));box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 34px 80px rgba(48,53,38,.16),0 4px 14px rgba(48,53,38,.06)}
+.welcome-card::before{content:"";position:absolute;left:34px;right:34px;top:0;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#a3d900,#d6f25a 55%,#a3d900)}
+.welcome-badge{position:relative;z-index:1;display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:var(--acc);box-shadow:0 10px 24px rgba(163,217,0,.5),inset 0 1px 0 rgba(255,255,255,.55);margin-bottom:16px}
+.welcome-kicker{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#4f6a1c;margin-bottom:6px}
+html body #v-signin .welcome-card h1{font-size:clamp(2.2rem,4vw,2.9rem);line-height:1.02;margin:0 0 8px}
+html body #v-signin .welcome-card .sub{margin:0 0 18px!important;color:#4a3725}
+html body #v-signin .welcome-card .tabs{padding:4px;margin:0 0 6px;background:rgba(48,53,38,.06);border:0;border-radius:999px}
+html body #v-signin .welcome-card .tabs button{padding:10px;font-size:.92rem}
+html body #v-signin .welcome-card .tabs button.on{box-shadow:0 3px 12px rgba(163,217,0,.5),inset 0 1px 0 rgba(255,255,255,.45)}
+html body #v-signin .welcome-card label{margin:14px 0 6px;font-weight:600;font-size:.86rem}
+html body #v-signin .welcome-card input{padding:13px 15px;border-radius:14px;border:1px solid rgba(48,53,38,.16);background:#fff;box-shadow:inset 0 1px 2px rgba(48,53,38,.06);transition:border-color .2s,box-shadow .2s}
+html body #v-signin .welcome-card input:focus{border-color:var(--acc);background:#fff;box-shadow:0 0 0 4px rgba(163,217,0,.3)}
+html body #v-signin .welcome-card .err{min-height:1.2em;margin-top:8px}
+html body #v-signin .welcome-card form .btn.p{width:100%;margin-top:10px;padding:14px 20px;font-size:1rem;font-weight:600;box-shadow:0 10px 24px rgba(163,217,0,.45),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .2s,box-shadow .2s,background .2s}
+html body #v-signin .welcome-card form .btn.p:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(163,217,0,.5),inset 0 1px 0 rgba(255,255,255,.45)}
+.welcome-or{display:flex;align-items:center;gap:12px;margin:20px 0 12px;font-size:.78rem;color:#4a3725}
+.welcome-or::before,.welcome-or::after{content:"";flex:1;height:1px;background:rgba(48,53,38,.16)}
+.welcome-or span{white-space:nowrap}
+html body #v-signin .demo-actions{margin-top:0;gap:10px}
+html body #v-signin .demo-actions .btn{padding:10px 12px;border:1px solid rgba(48,53,38,.16);background:rgba(255,255,255,.7);font-weight:500;transition:transform .2s,border-color .2s,background .2s}
+html body #v-signin .demo-actions .btn:hover{transform:translateY(-1px);border-color:#26351a;background:#fff}
+@media(max-width:900px){html body #v-signin .card.welcome-card{padding:28px 22px 22px}}
+/* ---- sign-in fits the screen: no page scroll ---- */
+body.signin-fit{overflow:hidden}
+html body.signin-fit main{box-sizing:border-box;height:100svh;min-height:0;padding-top:84px;padding-bottom:12px;overflow-y:auto}
+html body.signin-fit #v-signin.view.on{min-height:0;height:100%}
+.welcome-head{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+html body #v-signin .welcome-card .welcome-badge{width:46px;height:46px;border-radius:14px;margin:0;flex:none}
+html body #v-signin .welcome-card .welcome-badge svg{width:26px;height:26px}
+html body #v-signin .welcome-card .welcome-kicker{margin:0 0 2px}
+html body #v-signin .card.welcome-card{padding:clamp(14px,2.6vh,28px) 28px clamp(14px,2.4vh,24px)}
+html body #v-signin .welcome-card h1{font-size:clamp(1.9rem,4.6vh,2.5rem);margin:0}
+html body #v-signin .welcome-card .sub{margin:clamp(8px,1.6vh,14px) 0 clamp(8px,1.6vh,14px)!important}
+html body #v-signin .welcome-card .tabs button{padding:clamp(7px,1.2vh,10px)}
+html body #v-signin .welcome-card label{margin:clamp(7px,1.5vh,14px) 0 5px}
+html body #v-signin .welcome-card input{padding:clamp(8px,1.4vh,12px) 14px}
+html body #v-signin .welcome-card .err{min-height:0;margin-top:4px}
+html body #v-signin .welcome-card .err:empty{display:none}
+html body #v-signin .welcome-card form .btn.p{margin-top:clamp(6px,1.2vh,10px);padding:clamp(10px,1.6vh,14px) 20px}
+html body #v-signin .welcome-or{margin:clamp(10px,2vh,18px) 0 clamp(8px,1.4vh,12px)}
+html body #v-signin .demo-actions .btn{padding:clamp(7px,1.2vh,10px) 12px}
+@media(max-height:640px){.welcome-kicker{display:none}html body #v-signin .welcome-card .sub{display:none}html body #v-signin .welcome-card .welcome-badge{width:38px;height:38px}}
+@media(max-height:540px){.welcome-badge{display:none}}
+</style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 
-<nav>
+<nav aria-label="Main">
   <a href="index.html#top" class="logo serif brand"><svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="#a3d900"/><path d="M18 24V15m0 3c-6 0-9-3-9-8 5 0 9 2 9 8Zm0-1c0-5 4-8 9-8 0 5-3 8-9 9ZM8 27h20m-16 3h12" fill="none" stroke="#26351a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Loam<b>Lab</b></span></a>
   <ul><li data-signin-only><a href="#signin" data-v="signin">Sign in</a></li><li data-customer-only><a href="#book" data-v="book">Book a test</a></li><li data-customer-only><a href="#dashboard" data-v="dashboard">My tests</a></li><li data-admin-only><a href="#admin" data-v="admin">Lab desk</a></li><li data-customer-only><a href="#report" data-v="report">Report</a></li><li data-signout hidden><button class="nav-signout" id="signout" type="button">Sign out</button></li></ul>
 </nav>
@@ -107,8 +306,8 @@ body :is(nav ul a,label,.err,.note,.pn span,.sum dl,.meta,.stages div,.rd .t spa
 <!-- SIGN IN -->
 <section class="view" id="v-signin">
  <div class="split">
-  <div class="card">
-   <h1 class="serif">Welcome back.</h1>
+  <div class="card welcome-card">
+   <div class="welcome-head"><div class="welcome-badge"><svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path d="M18 26V16m0 3c-6.5 0-9.5-3.2-9.5-8.5 5.3 0 9.5 2.2 9.5 8.5Zm0-1c0-5.3 4.2-8.5 9.5-8.5 0 5.3-3.2 8.5-9.5 9.5ZM9 29h18" fill="none" stroke="#26351a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="welcome-kicker">LoamLab portal</span><h1 class="serif">Welcome back.</h1></div></div>
    <p class="sub" style="margin-bottom:18px">Sign in to track your samples and download reports.</p>
    <div class="tabs" id="role"><button class="on" data-r="customer">Customer</button><button data-r="admin">Lab admin</button></div>
    <form id="sf" novalidate>
@@ -117,7 +316,7 @@ body :is(nav ul a,label,.err,.note,.pn span,.sum dl,.meta,.stages div,.rd .t spa
     <p class="err" id="se" role="alert"></p>
     <button class="btn p" style="width:100%;margin-top:6px" type="submit">Sign in</button>
    </form>
-   <p class="note">Choose a demo account · Any password works.</p><div class="demo-actions"><button class="btn" type="button" data-demo="customer">Customer · Ravi</button><button class="btn" type="button" data-demo="admin">Lab admin</button></div>
+   <div class="welcome-or"><span>or try a demo account · any password works</span></div><div class="demo-actions"><button class="btn" type="button" data-demo="customer">Customer · Ravi</button><button class="btn" type="button" data-demo="admin">Lab admin</button></div>
   </div>
  </div>
 </section>
@@ -194,7 +393,7 @@ const DEPTH={signin:2.5,book:-12,dashboard:-5,admin:-9,report:-27};let view='sig
 function route(){let h=(location.hash||'#signin').slice(1);const role=sessionStorage.getItem('loamRole'),isLabAdmin=role==='admin',signedIn=role==='admin'||role==='customer',atSignin=h==='signin';document.querySelectorAll('[data-admin-only]').forEach(el=>el.style.display=isLabAdmin&&!atSignin?'list-item':'none');document.querySelectorAll('[data-customer-only]').forEach(el=>el.style.display=role==='customer'&&!atSignin?'list-item':'none');document.querySelectorAll('[data-signin-only]').forEach(el=>el.style.display=!signedIn||atSignin?'list-item':'none');document.querySelectorAll('[data-signout]').forEach(el=>{el.hidden=!(signedIn&&!atSignin);el.style.display=signedIn&&!atSignin?'list-item':'none'});if(h==='admin'&&!isLabAdmin){location.hash='signin';h='signin';const e=document.getElementById('se');if(e)e.textContent='Please sign in as a lab admin to access the Lab desk.'}view=DEPTH[h]!==undefined?h:'signin';
  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
  $$('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
- scrollTo(0,0);if(view==='book')prefillBooking();if(view==='dashboard')renderDashboard();if(view==='admin')renderAdmin();if(view==='report')renderReport();if(view==='report')setTimeout(()=>$$('.dot').forEach(d=>d.style.left=d.dataset.v+'%'),250);else $$('.dot').forEach(d=>d.style.left='0%')}
+ scrollTo(0,0);document.body.classList.toggle('signin-fit',view==='signin');if(view==='book')prefillBooking();if(view==='dashboard')renderDashboard();if(view==='admin')renderAdmin();if(view==='report')renderReport();if(view==='report')setTimeout(()=>$$('.dot').forEach(d=>d.style.left=d.dataset.v+'%'),250);else $$('.dot').forEach(d=>d.style.left='0%')}
 addEventListener('hashchange',route);
 
 // ---- sign in
@@ -306,6 +505,44 @@ let booted=false;const boot=()=>{if(booted)return;booted=true;route()};setTimeou
 fetch('/api/jobs',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Database unavailable');return r.json()}).then(async jobs=>{if(jobs.length){dbCache=jobs;dbSnap=snapOf(jobs)}else{dbCache=readJobs();await fetch('/api/jobs',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(dbCache)});dbSnap=snapOf(dbCache)}if(booted){if(view==='dashboard')renderDashboard();else if(view==='admin')renderAdmin();else if(view==='report')renderReport()}else boot()}).catch(()=>boot());
 setInterval(syncJobsFromDatabase,2000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollNow()});window.addEventListener('focus',pollNow);window.addEventListener('pageshow',pollNow);window.addEventListener('online',pollNow);
+})();
+</script>
+<script>
+/* LoamLab shared navigation behaviour (index.html and portal.html). */
+(function () {
+  var nav = document.querySelector('nav');
+  if (!nav) return;
+
+  // compact + stronger shadow once the page scrolls
+  function onScroll() { nav.classList.toggle('nav-scrolled', (window.scrollY || 0) > 8); }
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // mobile menu (home page)
+  var toggle = nav.querySelector('.nav-toggle');
+  if (toggle) {
+    function setOpen(open) { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    toggle.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!nav.classList.contains('open')); });
+    nav.querySelectorAll('ul a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    addEventListener('resize', function () { if (innerWidth > 900) setOpen(false); });
+  }
+
+  // highlight the home-page link for the section currently on screen
+  var anchors = [].slice.call(nav.querySelectorAll('ul a[href^="#"]'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var map = {};
+    anchors.forEach(function (a) { var el = document.getElementById(a.getAttribute('href').slice(1)); if (el) map[el.id] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        anchors.forEach(function (a) { a.classList.remove('active'); });
+        map[en.target.id].classList.add('active');
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
 })();
 </script>
 </body>

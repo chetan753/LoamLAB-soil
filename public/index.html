@@ -246,7 +246,88 @@ html body nav .navr .btn.p:hover { transform: translateY(-1px); box-shadow: 0 8p
 @media (prefers-reduced-motion: reduce) {
   html body nav, html body nav * { transition: none !important; animation: none !important; }
 }
+
 </style>
+<style>
+/* ---- home page cards: soil layers ---- */
+:root{--s-o:#4d3425;--s-a:#62432e;--s-b:#76533a;--s-c:#8a5a3b;--s-d:#95623f;--s-cream:#fbf6e9;--s-ink:#2a1d14}
+html body .solid{padding-top:84px;padding-bottom:84px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .26 0 0 0 0 .16 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E")}
+html body .solid h2.big{margin-bottom:46px}
+html body .solid h2.big::after{content:"";display:block;width:132px;height:10px;margin-top:18px;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 1' preserveAspectRatio='none'%3E%3Crect width='1' height='1' fill='%234d3425'/%3E%3Crect x='1' width='1' height='1' fill='%2376533a'/%3E%3Crect x='2' width='1' height='1' fill='%2395623f'/%3E%3Crect x='3' width='1' height='1' fill='%238a8274'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+html body .card{padding:30px 28px 28px;border:0;border-top:10px solid var(--acc);border-radius:34px 12px 30px 14px;background:var(--s-b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .93 0 0 0 0 .8 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");color:var(--s-cream);box-shadow:0 22px 34px -14px rgba(58,40,28,.5);transition:transform .2s,box-shadow .2s}
+html body .card:hover{border-color:transparent;border-top-color:var(--acc);box-shadow:0 30px 42px -14px rgba(58,40,28,.6)}
+html body .card:not(.tilt):hover{transform:translateY(-4px)}
+html body .grid{grid-template-columns:1.1fr 1fr .95fr;gap:28px;align-items:start}
+html body .grid .card:nth-child(1){background-color:var(--s-a)}
+html body .grid .card:nth-child(2){background-color:var(--s-b);border-radius:12px 34px 14px 30px;margin-top:26px}
+html body .grid .card:nth-child(3){background-color:#6f685c;border-radius:30px 14px 34px 12px}
+html body .roles{gap:28px;margin-top:34px}
+html body .assess-grid{gap:28px}
+html body .card h3,html body .card h3.serif{color:var(--s-cream)!important;font-size:1.5rem;margin-bottom:10px}
+html body .card p,html body .card li{color:#eadfce!important}
+.ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--s-cream);border:0;margin-bottom:16px}
+.ic svg{width:23px;height:23px;fill:none;stroke:var(--s-a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body .live{display:inline-block;padding:4px 10px;margin-bottom:14px;border-radius:6px;background:var(--acc);color:var(--s-ink);font:700 .7rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+html body .live{color:var(--s-ink)!important}
+html body .live::before{display:none}
+html body .log{margin-top:16px;gap:10px}
+html body .log div{padding:10px 14px;border-radius:8px;background:rgba(0,0,0,.2);border-left:3px solid var(--acc);color:#eadfce!important}
+html body .ph,html body .ph span{color:var(--s-cream)!important}
+html body .ph span{background:linear-gradient(transparent 70%,rgba(163,217,0,.6) 70%);padding:0 6px 0 2px}
+html body .ph small{color:#eadfce!important}
+html body .npk li{border-top:1px solid rgba(251,246,233,.25);color:#eadfce!important}
+html body .npk li span{font-weight:700;color:#d6ee75!important}
+html body .steps{gap:18px;padding-top:30px}
+html body .track{height:10px;border-radius:6px;background:rgba(77,52,37,.16);overflow:hidden}
+html body .fill{border-radius:6px;background:linear-gradient(90deg,var(--s-o),var(--s-d),var(--acc))}
+html body .st{display:flex;flex-direction:column;padding:26px 20px 24px;border:2px dashed rgba(77,52,37,.35);border-radius:26px 10px 24px 12px;background:var(--s-cream);transition:background .35s,border-color .35s,transform .35s}
+html body .st:nth-child(odd){border-radius:10px 26px 12px 24px}
+html body .st svg{order:0;width:28px;height:28px;padding:0;background:none;stroke:var(--s-b);stroke-width:1.7;margin:0 0 14px;align-self:flex-start;transition:stroke .35s}
+html body .st em{order:1;align-self:flex-start;padding:0;background:none;font:700 .7rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#7a5a3f!important;margin-bottom:8px}
+html body .st b{order:2;font-size:1.15rem;margin-bottom:6px}
+html body .st span{order:3;line-height:1.5}
+html body .st.on{border:0;border-top:10px solid var(--acc);color:var(--s-cream);transform:translateY(-4px)}
+html body .st:nth-child(2).on{background:var(--s-o)}
+html body .st:nth-child(3).on{background:var(--s-a)}
+html body .st:nth-child(4).on{background:var(--s-b)}
+html body .st:nth-child(5).on{background:var(--s-c)}
+html body .st:nth-child(6).on{background:var(--s-d)}
+html body .st.on b{color:var(--s-cream)!important}
+html body .st.on svg{stroke:#d6ee75}
+html body .st.on em{color:#d6ee75!important}
+html body .st.on span{color:#eadfce!important}
+html body .rule{max-width:62ch;margin-top:52px;padding:18px 24px;border:0;border-left:8px solid var(--acc);border-radius:14px;background:#3a281c;color:#eadfce!important}
+html body .rule b{color:#fff}
+html body .assess-grid .card:first-child{background:var(--s-cream);color:var(--s-ink)}
+html body .assess-grid .card:first-child h3,html body .assess-grid .card:first-child h3.serif{color:#000!important}
+html body .assess-grid .card:first-child p{color:#4a3725!important}
+html body .assess-grid .card:first-child .ic{background:var(--acc)}
+html body .assess-grid .card:first-child .ic svg{stroke:var(--s-ink)}
+html body .assess-grid .card:first-child .live{background:var(--s-o);color:var(--s-cream)!important}
+html body .assess-grid label{font-weight:700;font-size:.86rem;color:var(--s-ink)}
+html body .assess-grid select{padding:12px 14px;border:1.5px solid rgba(77,52,37,.4);border-radius:12px;background:#fff}
+html body .assess-grid select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(163,217,0,.3)}
+html body .recommendation{background-color:var(--s-b)}
+html body .recommendation .chips{margin:6px 0 16px;gap:8px}
+html body .recommendation .chips span{border:0;padding:4px 13px;border-radius:999px;background:var(--s-cream);color:var(--s-ink);font-weight:700}
+html body .recommendation .btn{margin:18px 0 12px}
+html body .card .btn{padding:12px 24px;border:0;border-radius:999px;background:var(--s-cream);color:var(--s-ink);font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .15s,box-shadow .15s}
+html body .card .btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(0,0,0,.22)}
+html body .recommendation .btn.p,html body .role-card.dark .btn{background:var(--acc);color:var(--s-ink)!important}
+html body .role-card{padding:34px 30px 30px}
+html body .role-card ul{list-style:none;margin:18px 0 26px;padding:0;display:grid;gap:12px}
+html body .role-card li{position:relative;padding-left:34px;line-height:1.45}
+html body .role-card li::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1d14' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+html body .role-card.lime{background-color:#dfee9c;background-image:none;color:var(--s-ink)}
+html body .role-card.lime h3,html body .role-card.lime h3.serif{color:#000!important}
+html body .role-card.lime p,html body .role-card.lime li{color:#3a2a1c!important}
+html body .role-card.lime .ic{background:var(--s-o)}
+html body .role-card.lime .ic svg{stroke:#d6ee75}
+html body .role-card.lime .btn{background:var(--s-ink);color:var(--s-cream)!important}
+html body .role-card.dark{background-color:#3a281c}
+@media(max-width:900px){html body .solid{padding-top:64px;padding-bottom:64px}html body .grid{grid-template-columns:1fr}html body .grid .card:nth-child(2){margin-top:0}html body .role-card{padding:28px 24px}}
+</style>
+
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -291,25 +372,25 @@ html body nav .navr .btn.p:hover { transform: translateY(-1px); box-shadow: 0 8p
   <section class="solid" id="diagnostics">
     <h2 class="big serif">Start with what you see in the field.</h2>
     <div class="assess-grid">
-      <div class="card"><span class="live">Quick assessment</span><h3 class="serif">A practical starting point</h3><p>Choose a crop and field conditions for an indicative test-panel suggestion. Your lab interprets the actual measurements.</p>
+      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"/></svg></span><span class="live">Quick assessment</span><h3 class="serif">A practical starting point</h3><p>Choose a crop and field conditions for an indicative test-panel suggestion. Your lab interprets the actual measurements.</p>
         <label for="cropType">Crop type</label><select id="cropType" onchange="updatePanel()"><option>Grain</option><option>Coffee</option><option>Vegetables</option><option>Orchard</option><option>Pulses</option></select>
         <label for="yieldQuality">Yield quality</label><select id="yieldQuality" onchange="updatePanel()"><option>Average</option><option>Good</option><option>Declining</option><option>Poor</option></select>
         <label for="soilMoisture">Soil moisture</label><select id="soilMoisture" onchange="updatePanel()"><option>Moist</option><option>Dry</option><option>Waterlogged</option></select>
       </div>
-      <div class="card recommendation"><span class="live">Suggested panel</span><h3 class="serif" id="panelTitle">Standard Fertility Panel</h3><div class="chips"><span>pH</span><span>EC</span><span>OC</span><span>N</span><span>P</span><span>K</span></div><p id="panelCopy">The usual starting point for routine crop planning. Covers soil reaction, salinity, organic carbon and the three major nutrients.</p><a class="btn p" href="portal.html#book">Book this panel</a><p class="fine">Indicative guidance only. This is not a soil diagnosis.</p></div>
+      <div class="card recommendation"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 5H5v15h14V5h-2M8 12h8M8 16h5"/></svg></span><span class="live">Suggested panel</span><h3 class="serif" id="panelTitle">Standard Fertility Panel</h3><div class="chips"><span>pH</span><span>EC</span><span>OC</span><span>N</span><span>P</span><span>K</span></div><p id="panelCopy">The usual starting point for routine crop planning. Covers soil reaction, salinity, organic carbon and the three major nutrients.</p><a class="btn p" href="portal.html#book">Book this panel</a><p class="fine">Indicative guidance only. This is not a soil diagnosis.</p></div>
     </div>
   </section>
 
   <section class="solid" id="portal" style="padding-top:20px">
     <h2 class="big serif">One portal. Two roles. Zero phone calls.</h2>
     <div class="grid">
-      <div class="card tilt"><span class="live">Live</span><h3 class="serif">Real-time sample tracker</h3><p>Follow custody from field pickup to lab analysis. Every request shows its stage and its history.</p><div class="log"><div>Collection call placed, lab confirms date</div><div>Technician logs sample received, analysis begins</div></div></div>
-      <div class="card tilt"><h3 class="serif">N-P-K and pH readout</h3><div class="ph serif"><span id="ph">6.5</span><small>pH</small></div><ul class="npk"><li>Nitrogen<span>— kg/ha</span></li><li>Phosphorus<span>— kg/ha</span></li><li>Potassium<span>— kg/ha</span></li></ul><p class="fine">Layout illustration only. Real values come from your laboratory report.</p></div>
-      <div class="card tilt"><h3 class="serif">Instant report download</h3><p>When the lab releases results, a branded multi-page PDF appears on your dashboard, with charts, interpretation and recommendations.</p></div>
+      <div class="card tilt"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg></span><span class="live">Live</span><h3 class="serif">Real-time sample tracker</h3><p>Follow custody from field pickup to lab analysis. Every request shows its stage and its history.</p><div class="log"><div>Collection call placed, lab confirms date</div><div>Technician logs sample received, analysis begins</div></div></div>
+      <div class="card tilt"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 15h8"/></svg></span><h3 class="serif">N-P-K and pH readout</h3><div class="ph serif"><span id="ph">6.5</span><small>pH</small></div><ul class="npk"><li>Nitrogen<span>— kg/ha</span></li><li>Phosphorus<span>— kg/ha</span></li><li>Potassium<span>— kg/ha</span></li></ul><p class="fine">Layout illustration only. Real values come from your laboratory report.</p></div>
+      <div class="card tilt"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M12 11v6m-3-3l3 3 3-3"/></svg></span><h3 class="serif">Instant report download</h3><p>When the lab releases results, a branded multi-page PDF appears on your dashboard, with charts, interpretation and recommendations.</p></div>
     </div>
     <div class="roles">
-      <div class="card"><h3 class="serif">Customer portal</h3><p>Book appointments, track status, download reports.</p><ul><li>Book a soil test in under a minute</li><li>Watch the request move stage by stage</li><li>Download the finished report with readings</li></ul><a class="btn" href="portal.html?role=customer#signin">Open customer portal</a></div>
-      <div class="card"><h3 class="serif">Lab admin console</h3><p>Confirm dates, update status, upload results.</p><ul><li>See every request in one list</li><li>Set collection dates and advance stages</li><li>Enter results and issue the PDF report</li></ul><a class="btn" href="portal.html?role=admin#signin">Enter admin console</a></div>
+      <div class="card role-card lime"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><h3 class="serif">Customer portal</h3><p>Book appointments, track status, download reports.</p><ul><li>Book a soil test in under a minute</li><li>Watch the request move stage by stage</li><li>Download the finished report with readings</li></ul><a class="btn" href="portal.html?role=customer#signin">Open customer portal</a></div>
+      <div class="card role-card dark"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg></span><h3 class="serif">Lab admin console</h3><p>Confirm dates, update status, upload results.</p><ul><li>See every request in one list</li><li>Set collection dates and advance stages</li><li>Enter results and issue the PDF report</li></ul><a class="btn" href="portal.html?role=admin#signin">Enter admin console</a></div>
     </div>
   </section>
 

@@ -419,6 +419,7 @@ html body #v-report .card li::marker{color:var(--b)}
 @media(max-width:900px){html body #v-book .sum{position:static;border-radius:12px 26px 12px 24px}html body #v-report .stages{grid-template-columns:repeat(5,minmax(0,1fr))}html body #v-report .stages div{font-size:.6rem!important}html body #v-report .stages b{font-size:.58rem!important;letter-spacing:0}}
 @media(max-width:560px){html body #v-book .card,html body #v-report .card{padding:20px 18px;border-radius:24px 10px 22px 10px}html body #v-report .meta span{padding:5px 10px 6px}}
 @media print{html body #v-report .card{border:1px solid #bbb;box-shadow:none;background:#fff;border-radius:8px}html body #v-report .tag{box-shadow:none;transform:none}}
+#namewrap[hidden]{display:none}
 /* ---- sign-in split screen ---- */
 html body.signin-fit #v-signin .split{height:100%;align-items:stretch;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
 html body #v-signin .welcome-card{align-self:center}
@@ -450,6 +451,68 @@ html body .welcome-side>.side-title{animation-delay:.08s}html body .welcome-side
 @media(max-height:700px){html body .float-card{padding:8px 14px 8px 8px;gap:9px;border-radius:14px}html body .float-card b{font-size:1rem}html body .fc-ico{width:30px;height:30px;border-radius:10px}html body .fc-bar,html body .fc-steps{margin-top:5px}html body .fc-a{top:clamp(120px,38%,330px)}html body .fc-b{top:clamp(125px,40%,340px)}html body .fc-c{top:clamp(180px,50%,430px)}}
 @media(max-height:520px){html body .float-card,html body .side-note{display:none}}
 @media(prefers-reduced-motion:reduce){html body .float-card,html body .welcome-side>*{animation:none!important}}
+/* ---- manage staff ---- */
+html body #v-staff .staff-card{position:relative;max-width:780px;padding:26px 28px;border:1.5px solid rgba(42,29,20,.22);border-top:9px solid var(--acc);border-radius:12px 30px 12px 28px;background:#fbf6e9;box-shadow:5px 6px 0 rgba(42,29,20,.14);backdrop-filter:none}
+html body .staff-card h2{font-size:1.7rem;margin:0 0 6px}
+html body .staff-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0;border-top:1px dashed rgba(42,29,20,.28)}
+html body .staff-row b{display:block}
+html body .staff-row span{display:block;font:600 .78rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#6b5844!important;overflow-wrap:anywhere}
+html body .staff-row .btn{padding:8px 14px;font-size:.84rem;border:1.5px solid var(--ink2);box-shadow:2px 2px 0 var(--ink2)}
+html body .staff-tag{padding:3px 11px;border-radius:6px;background:var(--acc);font:700 .7rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-1.5deg);box-shadow:2px 2px 0 rgba(42,29,20,.35)}
+html body .staff-add{display:flex;gap:12px;flex-wrap:wrap}
+html body .staff-add input{flex:1 1 240px;border:1.5px solid rgba(42,29,20,.4);border-radius:12px;background:#fffdf6}
+html body .staff-add .btn{border:1.5px solid var(--ink2);box-shadow:3px 3px 0 var(--ink2)}
+html body #staffForm label{margin:18px 0 6px;font:700 .74rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-size:.74rem!important;letter-spacing:.08em;text-transform:uppercase}
+html body .staff-msg{min-height:1.4em;margin:12px 0 0}
+html body .staff-msg.bad{color:#9a2f1f!important;font-weight:600}
+@media(max-width:560px){html body #v-staff .staff-card{padding:20px 18px}html body .staff-add .btn{width:100%}}
+/* ---- printable report ---- */
+html body .pr{display:none}
+@media print{
+ @page{size:A4;margin:13mm 14mm 15mm}
+ html body,html body main{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;overflow:visible!important}
+ html body nav,html body #gl,html body .nav-toggle{display:none!important}
+ html body #v-report>*:not(.pr){display:none!important}
+ html body #v-report .pr{display:block!important;font:10.5pt/1.5 "DM Sans",Helvetica,Arial,sans-serif;color:#1c1712!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html body #v-report .pr *{color:#1c1712!important;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+ html body .pr h1,html body .pr h2{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:400;margin:0}
+ html body .pr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:10px}
+ html body .pr-brand{display:flex;align-items:center;gap:10px}
+ html body .pr-brand b{display:block;font:400 20pt/1 Fraunces,Georgia,serif}
+ html body .pr-brand span{display:block;margin-top:3px;font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:#6b5844!important}
+ html body .pr-title{text-align:right}
+ html body .pr-title h1{font-size:19pt;line-height:1.1}
+ html body .pr-title dl{display:grid;grid-template-columns:auto auto;gap:1px 10px;justify-content:end;margin:6px 0 0;font-size:9pt}
+ html body .pr-title dt{color:#6b5844!important}html body .pr-title dd{margin:0;font-weight:700;text-align:left}
+ html body .pr-strip{display:flex;height:5px;margin-bottom:14px;border-radius:3px;overflow:hidden}
+ html body .pr-strip i{flex:1}
+ html body .pr-strip i:nth-child(1){background:#4d3425}html body .pr-strip i:nth-child(2){background:#76533a}html body .pr-strip i:nth-child(3){background:#a2603a}html body .pr-strip i:nth-child(4){background:#a3d900}
+ html body .pr-sec{margin:0 0 14px;break-inside:avoid}
+ html body .pr-sec h2{padding-bottom:4px;margin-bottom:8px;border-bottom:1.5px solid #1c1712;font-size:13pt}
+ html body .pr-kv{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0}
+ html body .pr-kv div{display:flex;gap:8px;padding:4px 0;border-bottom:1px dotted #b9ad9b;break-inside:avoid}
+ html body .pr-kv dt{flex:0 0 34%;font-size:8.5pt;letter-spacing:.05em;text-transform:uppercase;color:#6b5844!important;padding-top:1px}
+ html body .pr-kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+ html body .pr-res{width:100%;border-collapse:collapse;font-size:10pt}
+ html body .pr-res th{padding:6px 8px;border-bottom:1.5px solid #1c1712;background:#efe6d3!important;text-align:left;font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase}
+ html body .pr-res td{padding:7px 8px;border-bottom:1px solid #d8ccb8;vertical-align:middle}
+ html body .pr-res tr{break-inside:avoid}
+ html body .pr-res .num{text-align:right;font-variant-numeric:tabular-nums}
+ html body .pr-bar{position:relative;display:block;width:34mm;height:6px;border-radius:3px;background:#e4dccb!important}
+ html body .pr-band{position:absolute;top:0;bottom:0;border-radius:3px;background:#a3d900!important}
+ html body .pr-dot{position:absolute;top:-3px;width:5px;height:12px;margin-left:-2px;border-radius:2px;background:#1c1712!important}
+ html body .pr-tag{display:inline-block;padding:2px 9px;border:1px solid #1c1712;border-radius:999px;font-size:8.5pt;font-weight:700}
+ html body .pr-tag.pr-ok{background:#dff2a0!important}html body .pr-tag.pr-lo{background:#f6d8b8!important}html body .pr-tag.pr-hi{background:#f2c4bc!important}
+ html body .pr-sec ul{margin:6px 0 8px;padding-left:18px}html body .pr-sec li{margin-bottom:4px}
+ html body .pr-sec p{margin:0 0 6px}
+ html body .pr-small{font-size:8.5pt;color:#6b5844!important}
+ html body .pr-pending{padding:12px 14px;border:1.5px dashed #1c1712;border-radius:8px;background:#faf3e0!important}
+ html body .pr-foot{margin-top:22px;break-inside:avoid}
+ html body .pr-sign{display:flex;gap:36px;margin-bottom:10px}
+ html body .pr-sign div{flex:1;padding-top:30px;font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase;color:#6b5844!important}
+ html body .pr-sign span{display:block;border-top:1px solid #1c1712;margin-bottom:4px}
+ html body .pr-foot p{margin:0;padding-top:8px;border-top:1px solid #d8ccb8;font-size:8pt;color:#6b5844!important}
+}
 </style>
 </head>
 <body>
@@ -457,23 +520,24 @@ html body .welcome-side>.side-title{animation-delay:.08s}html body .welcome-side
 
 <nav aria-label="Main">
   <a href="index.html#top" class="logo serif brand"><svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="#a3d900"/><path d="M18 24V15m0 3c-6 0-9-3-9-8 5 0 9 2 9 8Zm0-1c0-5 4-8 9-8 0 5-3 8-9 9ZM8 27h20m-16 3h12" fill="none" stroke="#26351a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Loam<b>Lab</b></span></a>
-  <ul><li data-signin-only><a href="#signin" data-v="signin">Sign in</a></li><li data-customer-only><a href="#book" data-v="book">Book a test</a></li><li data-customer-only><a href="#dashboard" data-v="dashboard">My tests</a></li><li data-admin-only><a href="#admin" data-v="admin">Lab desk</a></li><li data-customer-only><a href="#report" data-v="report">Report</a></li><li data-signout hidden><button class="nav-signout" id="signout" type="button">Sign out</button></li></ul>
+  <ul><li data-signin-only><a href="#signin" data-v="signin">Sign in</a></li><li data-customer-only><a href="#book" data-v="book">Book a test</a></li><li data-customer-only><a href="#dashboard" data-v="dashboard">My tests</a></li><li data-admin-only><a href="#admin" data-v="admin">Lab desk</a></li><li data-admin-only><a href="#staff" data-v="staff">Staff</a></li><li data-customer-only><a href="#report" data-v="report">Report</a></li><li data-signout hidden><button class="nav-signout" id="signout" type="button">Sign out</button></li></ul>
 </nav>
 <main>
 <!-- SIGN IN -->
 <section class="view" id="v-signin">
  <div class="split">
   <div class="card welcome-card">
-   <div class="welcome-head"><div class="welcome-badge"><svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path d="M18 26V16m0 3c-6.5 0-9.5-3.2-9.5-8.5 5.3 0 9.5 2.2 9.5 8.5Zm0-1c0-5.3 4.2-8.5 9.5-8.5 0 5.3-3.2 8.5-9.5 9.5ZM9 29h18" fill="none" stroke="#26351a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="welcome-kicker">LoamLab portal</span><h1 class="serif">Welcome back.</h1></div></div>
-   <p class="sub" style="margin-bottom:18px">Sign in to track your samples and download reports.</p>
-   <div class="tabs" id="role"><button class="on" data-r="customer">Customer</button><button data-r="admin">Lab admin</button></div>
+   <div class="welcome-head"><div class="welcome-badge"><svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path d="M18 26V16m0 3c-6.5 0-9.5-3.2-9.5-8.5 5.3 0 9.5 2.2 9.5 8.5Zm0-1c0-5.3 4.2-8.5 9.5-8.5 0 5.3-3.2 8.5-9.5 9.5ZM9 29h18" fill="none" stroke="#26351a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="welcome-kicker">LoamLab portal</span><h1 class="serif" id="wt">Welcome back.</h1></div></div>
+   <p class="sub" id="authsub" style="margin-bottom:18px">Sign in to track your samples and download reports.</p>
+   <div class="tabs" id="authmode"><button type="button" class="on" data-m="signin">Sign in</button><button type="button" data-m="signup">Create account</button></div>
    <form id="sf" novalidate>
+    <div id="namewrap" hidden><label for="nmx">Your name</label><input id="nmx" autocomplete="name" placeholder="Full name"></div>
     <label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com">
     <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" placeholder="Your password">
     <p class="err" id="se" role="alert"></p>
-    <button class="btn p" style="width:100%;margin-top:6px" type="submit">Sign in</button>
+    <button class="btn p" id="sbtn" style="width:100%;margin-top:6px" type="submit">Sign in</button>
    </form>
-   <div class="welcome-or"><span>or try a demo account · any password works</span></div><div class="demo-actions"><button class="btn" type="button" data-demo="customer">Customer · Ravi</button><button class="btn" type="button" data-demo="admin">Lab admin</button></div>
+   <p class="note" id="authnote" style="text-align:center;margin-top:14px">Lab staff: sign in with the account the lab gave you.</p>
   </div>
   <aside class="welcome-side">
    <span class="side-kicker">Soil testing portal</span>
@@ -504,7 +568,7 @@ html body .welcome-side>.side-title{animation-delay:.08s}html body .welcome-side
    <div class="stp" data-s="3"><h2 class="serif">Collection details</h2>
     <label for="dt">Preferred collection date</label><input id="dt" type="date">
     <label for="nm">Your name</label><input id="nm" autocomplete="name">
-    <label for="booking-email">Email</label><input id="booking-email" type="email" autocomplete="email" placeholder="you@example.com">
+    <label for="booking-email">Email</label><input id="booking-email" type="email" readonly autocomplete="email" placeholder="you@example.com">
     <label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" placeholder="Optional">
     <p class="err" data-e="3"></p>
    </div>
@@ -532,8 +596,25 @@ html body .welcome-side>.side-title{animation-delay:.08s}html body .welcome-side
  <div id="adminList"></div>
 </section>
 
+<!-- LAB STAFF -->
+<section class="view" id="v-staff">
+ <div class="portal-head"><div><h1 class="serif">Lab staff.</h1><p class="sub">Choose who can use the Lab desk. Lab accounts see every customer's tests and can change any result.</p></div></div>
+ <div class="card staff-card" id="staffCard">
+  <h2 class="serif">People with lab access</h2>
+  <p class="note">They can see every customer's tests and change any result. They need to choose “Create account” on the sign-in page first, then you add their email here.</p>
+  
+  <div id="staffList"></div>
+  <form id="staffForm" novalidate>
+   <label for="staffEmail">Give lab access to</label>
+   <div class="staff-add"><input id="staffEmail" type="email" placeholder="colleague@example.com" autocomplete="off"><button class="btn p" type="submit" id="staffBtn">Add to lab staff</button></div>
+  </form>
+  <p class="note staff-msg" id="staffMsg" role="status"></p>
+ </div>
+</section>
+
 <!-- REPORT -->
 <section class="view" id="v-report">
+ <div id="printReport" class="pr" aria-hidden="true"></div>
  <div class="rh"><div><h1 class="serif" style="margin:0">Soil report.</h1></div>
   <div class="meta"><span>Sample<b id="reportSample">LL-2041</b></span><span>Crop<b id="reportCrop">Grain</b></span><span>Panel<b id="reportPanel">Standard Fertility</b></span><span>Status<b id="reportStatus" style="color:var(--acc)">Completed</b></span></div></div>
  <div class="stages"><div><b>Requested</b>Booking received</div><div><b>Confirmed</b>Date set by lab</div><div><b>Sample collected</b>Technician on site</div><div><b>In lab</b>Analysis done</div><div><b>Completed</b>Report released</div></div>
@@ -543,7 +624,8 @@ html body .welcome-side>.side-title{animation-delay:.08s}html body .welcome-side
   <div style="display:grid;gap:22px">
    <div class="card"><h2 class="serif" style="font-size:1.4rem">Interpretation</h2><ul><li>Compare each measured value with its laboratory reference interval.</li><li>Consider crop type and field history when reviewing results.</li><li>Ask the lab to explain readings outside the expected range.</li></ul></div>
    <div class="card"><h2 class="serif" style="font-size:1.4rem">Recommendations</h2><ul><li>Use laboratory recommendations for your crop and soil conditions.</li><li>Record amendments and field practices between tests.</li><li>Retest at a consistent point in the growing cycle.</li></ul></div>
-   <button class="btn p" style="text-align:center" onclick="window.print()">Print / save as PDF</button>
+   <button class="btn p" id="printBtn" style="text-align:center" type="button">Download report (PDF)</button>
+   <p class="note" style="text-align:center;margin:0">In the window that opens, choose “Save as PDF”.</p>
   </div>
  </div>
 </section>
@@ -553,36 +635,31 @@ html body .welcome-side>.side-title{animation-delay:.08s}html body .welcome-side
 <script>
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DEPTH={signin:2.5,book:-12,dashboard:-5,admin:-9,report:-27};let view='signin',my=0,mx=0;
+const DEPTH={signin:2.5,book:-12,dashboard:-5,admin:-9,staff:-9,report:-27};let view='signin',my=0,mx=0;
 
 // ---- router
-function route(){let h=(location.hash||'#signin').slice(1);const role=sessionStorage.getItem('loamRole'),isLabAdmin=role==='admin',signedIn=role==='admin'||role==='customer',atSignin=h==='signin';document.querySelectorAll('[data-admin-only]').forEach(el=>el.style.display=isLabAdmin&&!atSignin?'list-item':'none');document.querySelectorAll('[data-customer-only]').forEach(el=>el.style.display=role==='customer'&&!atSignin?'list-item':'none');document.querySelectorAll('[data-signin-only]').forEach(el=>el.style.display=!signedIn||atSignin?'list-item':'none');document.querySelectorAll('[data-signout]').forEach(el=>{el.hidden=!(signedIn&&!atSignin);el.style.display=signedIn&&!atSignin?'list-item':'none'});if(h==='admin'&&!isLabAdmin){location.hash='signin';h='signin';const e=document.getElementById('se');if(e)e.textContent='Please sign in as a lab admin to access the Lab desk.'}view=DEPTH[h]!==undefined?h:'signin';
+function route(){let h=(location.hash||'#signin').slice(1);const role=sessionStorage.getItem('loamRole'),isLabAdmin=role==='admin',signedIn=role==='admin'||role==='customer',atSignin=h==='signin';if(!signedIn&&h!=='signin'&&DEPTH[h]!==undefined){const e0=document.getElementById('se');if(e0)e0.textContent='Please sign in to continue.';location.hash='signin';return}if(signedIn&&(atSignin||!location.hash)){location.hash=isLabAdmin?'admin':'dashboard';return}if(isLabAdmin&&(h==='book'||h==='dashboard'||h==='report')){location.hash='admin';return}if((h==='admin'||h==='staff')&&!isLabAdmin){location.hash=signedIn?'dashboard':'signin';return}document.querySelectorAll('[data-admin-only]').forEach(el=>el.style.display=isLabAdmin&&!atSignin?'list-item':'none');document.querySelectorAll('[data-customer-only]').forEach(el=>el.style.display=role==='customer'&&!atSignin?'list-item':'none');document.querySelectorAll('[data-signin-only]').forEach(el=>el.style.display=!signedIn||atSignin?'list-item':'none');document.querySelectorAll('[data-signout]').forEach(el=>{el.hidden=!(signedIn&&!atSignin);el.style.display=signedIn&&!atSignin?'list-item':'none'});view=DEPTH[h]!==undefined?h:'signin';
  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
  $$('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
- scrollTo(0,0);document.body.classList.toggle('signin-fit',view==='signin');if(view==='book')prefillBooking();if(view==='dashboard')renderDashboard();if(view==='admin')renderAdmin();if(view==='report')renderReport();if(view==='report')setTimeout(()=>$$('.dot').forEach(d=>d.style.left=d.dataset.v+'%'),250);else $$('.dot').forEach(d=>d.style.left='0%')}
+ scrollTo(0,0);document.body.classList.toggle('signin-fit',view==='signin');if(view==='book')prefillBooking();if(view==='dashboard')renderDashboard();if(view==='admin')renderAdmin();if(view==='staff'){loadStaff();staffMsg('')}if(view==='report')renderReport();if(view==='report')setTimeout(()=>$$('.dot').forEach(d=>d.style.left=d.dataset.v+'%'),250);else $$('.dot').forEach(d=>d.style.left='0%')}
 addEventListener('hashchange',route);
 
 // ---- sign in
-$$('#role button').forEach(b=>b.onclick=()=>{$$('#role button').forEach(x=>x.classList.toggle('on',x===b))});
-$$('[data-demo]').forEach(b=>b.onclick=()=>{const role=b.dataset.demo;$('#role button[data-r="'+role+'"]').click();$('#em').value=role==='customer'?'ravi@loamlab.local':'lab@loamlab.local';$('#pw').value='demo';$('#sf').requestSubmit()});
-$('#signout').onclick=()=>{sessionStorage.removeItem('loamRole');sessionStorage.removeItem('loamUserEmail');localStorage.removeItem('loamUserEmail');sessionStorage.removeItem('loamCurrentReport');startNewBooking();location.hash='signin';$('#se').textContent='You have signed out.'};
-const requestedRole=new URLSearchParams(location.search).get('role');if(requestedRole){const roleButton=$('#role [data-r="'+requestedRole+'"]');if(roleButton)roleButton.click()}
+function setAuthMode(m){authMode=m;$$('#authmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#namewrap').hidden=m!=='signup';$('#wt').textContent=m==='signup'?'Create your account.':'Welcome back.';$('#authsub').textContent=m==='signup'?'Make a free account to book tests and follow your samples.':'Sign in to track your samples and download reports.';$('#sbtn').textContent=m==='signup'?'Create account':'Sign in';$('#pw').autocomplete=m==='signup'?'new-password':'current-password';$('#pw').placeholder=m==='signup'?'At least 8 characters':'Your password';$('#authnote').style.display=m==='signup'?'none':'';$('#se').textContent=''}
+let authMode='signin';$$('#authmode button').forEach(b=>b.onclick=()=>setAuthMode(b.dataset.m));
+function applySession(user){sessionStorage.setItem('loamRole',user.role==='admin'?'admin':'customer');sessionStorage.setItem('loamUserEmail',normalizeEmail(user.email));localStorage.setItem('loamUserEmail',normalizeEmail(user.email));sessionStorage.setItem('loamUserName',user.name||'')}
+function clearSession(){['loamRole','loamUserEmail','loamUserName','loamCurrentReport','loamCurrentSample'].forEach(k=>sessionStorage.removeItem(k));localStorage.removeItem('loamUserEmail');localStorage.removeItem(BOOK_KEY);dbCache=null;dbSnap={}}
+function expireSession(){clearSession();const e=$('#se');if(e)e.textContent='Your session has ended. Please sign in again.';if(location.hash!=='#signin')location.hash='signin';else route()}
+$('#signout').onclick=async()=>{try{await fetch('/api/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})}catch(_){}clearSession();startNewBooking();setAuthMode('signin');location.hash='signin';$('#se').textContent='You have signed out.'};
 const BOOK_KEY='loamlab-site-bookings';
-const DEMO_JOBS=[{id:'LL-DEMO-2041',name:'Ravi',email:'ravi@loamlab.local',phone:'',farm:'North Coffee Plot',crop:'Coffee',location:'Hassan',area:'2.5',panel:'Standard Fertility Panel',date:'2026-12-08',status:4,readings:{pH:6.5,'Electrical conductivity':0.42,'Organic carbon':0.62,Nitrogen:248,Phosphorus:18,Potassium:210}},{id:'LL-DEMO-2042',name:'Ravi',email:'ravi@loamlab.local',phone:'',farm:'East Field',crop:'Grain',location:'Mysuru',area:'4',panel:'Micronutrient Panel',date:'2026-12-10',status:2,readings:null}];
-DEMO_JOBS.push(
- {id:'LL-DEMO-2043',name:'Meera Rao',email:'meera@loamlab.local',phone:'',farm:'South Coffee Plot',crop:'Coffee',location:'Chikkamagaluru',area:'3.2',panel:'Micronutrient Panel',date:'2026-12-05',status:0,readings:null},
- {id:'LL-DEMO-2044',name:'Arjun Kumar',email:'arjun@loamlab.local',phone:'',farm:'North Millet Field',crop:'Millet',location:'Tumakuru',area:'5',panel:'Standard Fertility Panel',date:'2026-12-06',status:1,readings:null},
- {id:'LL-DEMO-2045',name:'Sana Begum',email:'sana@loamlab.local',phone:'',farm:'Vegetable Garden',crop:'Vegetables',location:'Mysuru',area:'1.4',panel:'Salinity and Alkalinity Panel',date:'2026-12-07',status:2,readings:null},
- {id:'LL-DEMO-2046',name:'Dev Patel',email:'dev@loamlab.local',phone:'',farm:'East Grain Farm',crop:'Grain',location:'Mandya',area:'6.8',panel:'Standard Fertility Panel',date:'2026-12-08',status:3,readings:null},
- {id:'LL-DEMO-2047',name:'Kavya Nair',email:'kavya@loamlab.local',phone:'',farm:'Orchard Block A',crop:'Orchard',location:'Hassan',area:'2.1',panel:'Micronutrient Panel',date:'2026-12-09',status:4,readings:{pH:6.4,'Electrical conductivity':0.38,'Organic carbon':0.71,Nitrogen:302,Phosphorus:21,Potassium:234}}
-);
+const DEMO_JOBS=[];
 const STAGE_NAMES=['Requested','Confirmed','Sample Collected','In Lab','Completed'];
 function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function normalizeEmail(value){return String(value||'').trim().toLowerCase().replace(/@gamil\.com$/,'@gmail.com')}
 function currentUserEmail(){return normalizeEmail(sessionStorage.getItem('loamUserEmail')||localStorage.getItem('loamUserEmail')||'')}
 let dbCache=null,dbWritePending=0,dbSnap={};function snapOf(list){const m={};(list||[]).forEach(j=>{m[j.id]=JSON.stringify(j)});return m}function pollNow(){if(typeof syncJobsFromDatabase==='function')syncJobsFromDatabase()}function readJobs(){if(dbCache)return dbCache.map(j=>({...j}));try{const saved=JSON.parse(localStorage.getItem(BOOK_KEY)||'[]'),ids=new Set(saved.map(j=>j.id));return [...saved,...DEMO_JOBS.filter(j=>!ids.has(j.id)).map(x=>({...x}))]}catch{return DEMO_JOBS.map(x=>({...x}))}}
 function saveJobs(jobs,ids){dbCache=jobs.map(j=>({...j}));localStorage.setItem(BOOK_KEY,JSON.stringify(jobs));dbWritePending++;const toSend=Array.isArray(ids)?jobs.filter(j=>ids.includes(j.id)):(Object.keys(dbSnap).length?jobs.filter(j=>dbSnap[j.id]!==JSON.stringify(j)):jobs);return fetch('/api/jobs',{method:'PUT',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(toSend)}).then(async response=>{if(!response.ok){let detail='';try{detail=(await response.json()).error||''}catch(_){}throw new Error('HTTP '+response.status+(detail?' - '+detail:''))}toSend.forEach(j=>{dbSnap[j.id]=JSON.stringify(j)});return response.json()}).catch(err=>{console.error('Database save failed',err);throw err}).finally(()=>dbWritePending--)}
-async function syncJobsFromDatabase(){if(dbWritePending)return;try{const response=await fetch('/api/jobs',{cache:'no-store'});if(!response.ok)return;const latest=await response.json();if(dbWritePending)return;const changed=JSON.stringify(latest)!==JSON.stringify(dbCache);dbCache=latest;dbSnap=snapOf(latest);localStorage.setItem(BOOK_KEY,JSON.stringify(latest));if(changed){if(view==='dashboard')renderDashboard();else if(view==='admin'){const a=document.activeElement;if(!(a&&a.closest&&a.closest('#adminList')&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)))renderAdmin()}else if(view==='report')renderReport()}if(view==='book'&&st===4)renderBookingConfirmation()}catch(error){console.warn('Could not refresh soil test status',error)}}
+async function syncJobsFromDatabase(){if(dbWritePending||!sessionStorage.getItem('loamRole'))return;try{const response=await fetch('/api/jobs',{cache:'no-store'});if(response.status===401){expireSession();return}if(!response.ok)return;const latest=await response.json();if(dbWritePending)return;const changed=JSON.stringify(latest)!==JSON.stringify(dbCache);dbCache=latest;dbSnap=snapOf(latest);localStorage.setItem(BOOK_KEY,JSON.stringify(latest));if(changed){if(view==='dashboard')renderDashboard();else if(view==='admin'){const a=document.activeElement;if(!(a&&a.closest&&a.closest('#adminList')&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)))renderAdmin()}else if(view==='report')renderReport()}if(view==='book'&&st===4)renderBookingConfirmation()}catch(error){console.warn('Could not refresh soil test status',error)}}
 function updateAdminSummary(){const jobs=readJobs(),count=status=>jobs.filter(j=>Number(j.status)===status).length;$('#adminCountTotal').textContent=jobs.length;$('#adminCountRequested').textContent=count(0);$('#adminCountLab').textContent=count(3);$('#adminCountCompleted').textContent=count(4);$('#adminCountOther').textContent=jobs.filter(j=>Number(j.status)===1||Number(j.status)===2).length}
 const adminSummaryObserver=new MutationObserver(records=>{if(records.some(r=>!r.target.closest?.('.admin-stats'))){updateAdminSummary();renderLabReadings()}});adminSummaryObserver.observe($('#v-admin'),{childList:true,subtree:true});
 function renderLabReadings(){if(view!=='admin')return;const jobs=readJobs();document.querySelectorAll('#v-admin .job').forEach(card=>{const id=card.dataset.id,job=jobs.find(item=>item.id===id),status=Number(job?.status),actions=card.querySelector('.job-actions');if(actions)actions.style.display=job&&(status===3||(status===4&&!job.readings))?'flex':'none';const existing=card.querySelector('.lab-readings');if(!job||status<4){existing?.remove();return}if(existing)return;const r=job.readings||{},fields=[['pH','pH'],['Electrical conductivity','EC'],['Organic carbon','OC'],['Nitrogen','N'],['Phosphorus','P'],['Potassium','K']];card.insertAdjacentHTML('beforeend','<div class="lab-readings"><h3>Soil test results</h3><div class="lab-result-grid">'+fields.map(([key,label])=>'<div class="lab-result"><span>'+label+'</span><b>'+safeText(r[key]??'Pending')+'</b></div>').join('')+'</div></div>')})}
@@ -591,6 +668,16 @@ function currentJob(){const id=sessionStorage.getItem('loamCurrentReport');retur
 function stepsMarkup(status){if(view==='admin'){const next=STAGE_NAMES[Math.min(status+1,STAGE_NAMES.length-1)],parts=STAGE_NAMES.map((n,i)=>'<span class="admin-stage-segment"><i class="'+(i<=status?'filled':'')+'"></i><small>'+n+'</small></span>').join('');return '<div class="admin-progress"><div class="admin-progress-track">'+parts+'</div><button class="btn p" type="button" data-stage-advance '+(status>=STAGE_NAMES.length-1?'disabled':'')+'>'+(status>=STAGE_NAMES.length-1?'Completed':(status===3?'Save results & mark Completed':'Mark '+next))+'</button></div>'}return '<div class="job-steps">'+STAGE_NAMES.map((n,i)=>'<span class="'+(i<=status?'done':'')+'">'+(i+1)+' · '+n+'</span>').join('')+'</div>'}
 function renderDashboard(){const email=currentUserEmail(),selected=sessionStorage.getItem('loamCurrentSample')||'',jobs=readJobs().filter(j=>normalizeEmail(j.email)===email||j.id===selected).sort((a,b)=>(b.id===selected)-(a.id===selected)),box=$('#dashboardList');if(!jobs.length){box.innerHTML='<div class="card empty-state"><h2>No soil tests yet.</h2><p>Book a collection to start tracking your sample.</p><a class="btn p" href="#book">Book a soil test</a></div>';return}box.innerHTML=jobs.map(j=>'<article class="card job" id="sample-'+safeText(j.id)+'" style="'+(j.id===selected?'outline:3px solid var(--acc);outline-offset:3px;':'')+'"><div class="jobhead"><div><span class="status-pill s'+(Number(j.status)||0)+'">'+safeText(STAGE_NAMES[j.status]||'Requested')+'</span><h2>'+safeText(j.panel)+' — '+safeText(j.farm)+'</h2><div class="jobmeta"><span>'+safeText(j.id)+'</span><span>'+safeText(j.crop)+'</span><span>'+safeText(j.location)+'</span><span>'+safeText(j.area)+' acres</span><span>Preferred '+safeText(j.date)+'</span></div></div></div>'+stepsMarkup(j.status)+'<div class="job-actions">'+(Number(j.status)===4?'<button class="btn p" onclick="openReport(\''+safeText(j.id)+'\')">Open report</button>':'<span class="note">The lab will update your sample as it moves through the process.</span>')+(j.status===0?'<button class="btn" onclick="cancelJob(\''+safeText(j.id)+'\')">Cancel request</button>':'')+'</div></article>').join('');if(selected){sessionStorage.removeItem('loamCurrentSample');requestAnimationFrame(()=>document.getElementById('sample-'+CSS.escape(selected))?.scrollIntoView({behavior:'smooth',block:'center'}))}}
 async function cancelJob(id){if(!confirm('Cancel this soil test request?'))return;const before=readJobs(),jobs=before.filter(j=>j.id!==id);dbWritePending++;try{const r=await fetch('/api/jobs/'+encodeURIComponent(id),{method:'DELETE',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);dbCache=jobs;delete dbSnap[id];localStorage.setItem(BOOK_KEY,JSON.stringify(jobs))}catch(err){console.error('Database delete failed',err);alert('Could not cancel the request. Please try again.')}finally{dbWritePending--}renderDashboard()}
+function staffMsg(t,bad){const m=$('#staffMsg');m.textContent=t||'';m.classList.toggle('bad',!!bad)}
+async function loadStaff(){const box=$('#staffList');if(!box||sessionStorage.getItem('loamRole')!=='admin')return;
+ try{const r=await fetch('/api/staff',{cache:'no-store'});if(r.status===401){expireSession();return}if(!r.ok)return;const list=await r.json();
+  box.innerHTML=list.map(u=>'<div class="staff-row"><div><b>'+safeText(u.name||u.email)+'</b><span>'+safeText(u.email)+'</span></div>'+(u.owner?'<em class="staff-tag">Main account</em>':u.you?'<em class="staff-tag">You</em>':'<button class="btn" type="button" data-remove-staff="'+safeText(u.email)+'">Remove access</button>')+'</div>').join('')}catch(_){}}
+async function setStaffRole(email,role){try{const r=await fetch('/api/staff',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,role})});let d={};try{d=await r.json()}catch(_){}
+  if(r.status===401){expireSession();return false}if(!r.ok){staffMsg(d.error||'Could not update staff. Please try again.',true);return false}return true}catch(_){staffMsg('Could not reach the server. Check your connection and try again.',true);return false}}
+$('#staffForm').onsubmit=async e=>{e.preventDefault();const input=$('#staffEmail'),email=input.value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email))return staffMsg('Enter a valid email address.',true);
+ const btn=$('#staffBtn');btn.disabled=true;staffMsg('');if(await setStaffRole(email,'admin')){input.value='';staffMsg(email+' now has lab access. Ask them to sign out and sign in again.');await loadStaff()}btn.disabled=false};
+$('#staffList').onclick=async e=>{const b=e.target.closest('[data-remove-staff]');if(!b)return;const email=b.dataset.removeStaff;if(!confirm('Remove lab access for '+email+'? They will become a normal customer.'))return;
+ b.disabled=true;staffMsg('');if(await setStaffRole(email,'customer')){staffMsg(email+' no longer has lab access.');await loadStaff()}else b.disabled=false};
 function renderAdmin(){const jobs=readJobs(),box=$('#adminList');$('#queueCount').textContent=jobs.length+' REQUEST'+(jobs.length===1?'':'S');if(!jobs.length){box.innerHTML='<div class="card empty-state"><h2>Queue is clear.</h2><p>New soil test requests will appear here.</p></div>';return}box.innerHTML=jobs.map(j=>'<article class="card job" data-id="'+safeText(j.id)+'"><div class="jobhead"><div><span class="status-pill s'+(Number(j.status)||0)+'">'+safeText(STAGE_NAMES[j.status]||'Requested')+'</span><h2>'+safeText(j.panel)+' — '+safeText(j.name)+'</h2><div class="jobmeta"><span>'+safeText(j.id)+'</span><span>'+safeText(j.email)+'</span><span>'+safeText(j.phone||'No phone')+'</span><span>'+safeText(j.farm)+'</span><span>'+safeText(j.location)+'</span><span>'+safeText(j.date)+'</span></div></div></div>'+stepsMarkup(j.status)+'<div class="job-actions"><label>Sample stage<select onchange="updateJobStatus(\''+safeText(j.id)+'\',this.value)">'+STAGE_NAMES.map((n,i)=>'<option value="'+i+'" '+(i===j.status?'selected':'')+'>'+safeText(n)+'</option>').join('')+'</select></label><form class="job-actions" onsubmit="releaseResults(event,\''+safeText(j.id)+'\')"><label>pH<input name="pH" type="number" step="any" required value="'+safeText(j.readings?.pH??6.5)+'"></label><label>EC<input name="EC" type="number" step="any" required value="'+safeText(j.readings?.['Electrical conductivity']??.42)+'"></label><label>OC (%)<input name="OC" type="number" step="any" required value="'+safeText(j.readings?.['Organic carbon']??.62)+'"></label><label>N kg/ha<input name="Nitrogen" type="number" step="any" required value="'+safeText(j.readings?.Nitrogen??248)+'"></label><label>P kg/ha<input name="Phosphorus" type="number" step="any" required value="'+safeText(j.readings?.Phosphorus??18)+'"></label><label>K kg/ha<input name="Potassium" type="number" step="any" required value="'+safeText(j.readings?.Potassium??210)+'"></label><button class="btn p" type="submit">Save results & release</button></form></div></article>').join('')}
 function cardFor(id){return [...document.querySelectorAll('#v-admin .job')].find(c=>c.dataset.id===id)||null}
 function saveAdmin(jobs,id){const saving=saveJobs(jobs,[id]);renderAdmin();return saving.then(()=>setAdminNote('')).catch(err=>{setAdminNote('Could not save to the database ('+(err&&err.message?err.message:'unknown error')+'). Your change is not visible to the customer yet - check your connection and try again.');pollNow()})}
@@ -602,10 +689,18 @@ function releaseResults(e,id){e.preventDefault();const jobs=readJobs(),job=jobs.
 document.addEventListener('click',e=>{const button=e.target.closest('[data-stage-advance]');if(!button)return;const card=button.closest('.job'),id=card?.dataset.id;if(!id)return;const jobs=readJobs(),job=jobs.find(item=>item.id===id);if(!job||job.status>=STAGE_NAMES.length-1)return;if(job.status===3&&!job.readings&&completeFromCard(id))return;job.status++;saveAdmin(jobs,id)});
 function openReport(id){sessionStorage.setItem('loamCurrentReport',id);location.hash='report'}
 window.openReport=openReport;window.cancelJob=cancelJob;window.updateJobStatus=updateJobStatus;window.releaseResults=releaseResults;
-$('#sf').onsubmit=e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value,er=$('#se');
+$('#sf').onsubmit=async e=>{e.preventDefault();const er=$('#se'),em=$('#em').value.trim(),pw=$('#pw').value,btn=$('#sbtn');
  if(!/^\S+@\S+\.\S+$/.test(em))return er.textContent='Enter a valid email address, like you@example.com.';
  if(!pw)return er.textContent='Enter your password.';
- const role=$('#role button.on')?.dataset.r||'customer';sessionStorage.setItem('loamUserEmail',normalizeEmail(em));localStorage.setItem('loamUserEmail',normalizeEmail(em));sessionStorage.setItem('loamRole',role);if(role!=='admin')startNewBooking();location.hash=role==='admin'?'admin':'book'};
+ if(authMode==='signup'&&pw.length<8)return er.textContent='Choose a password with at least 8 characters.';
+ er.textContent='';btn.disabled=true;
+ try{const r=await fetch('/api/auth/'+(authMode==='signup'?'signup':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,name:$('#nmx').value.trim()})});let data={};try{data=await r.json()}catch(_){}
+  if(!r.ok){er.textContent=data.error||'Could not sign in. Please try again.';return}
+  clearSession();applySession(data.user);$('#pw').value='';
+  await syncJobsFromDatabase();
+  const admin=data.user.role==='admin';if(!admin)startNewBooking();location.hash=admin?'admin':'book'}
+ catch(err){er.textContent='Could not reach the server. Check your connection and try again.'}
+ finally{btn.disabled=false}};
 
 // ---- booking wizard
 const S={crop:'Grain',panel:'Standard Fertility Panel'},crops=['Grain','Vegetables','Orchard','Pulses','Sugarcane','Pasture'];
@@ -615,14 +710,14 @@ PN.forEach(p=>{const b=document.createElement('button');b.className='pn'+(p[0]==
 const t=new Date();t.setDate(t.getDate()+3);$('#dt').min=t.toISOString().slice(0,10);
 [['loc','loc'],['ar','ar'],['dt','dt'],['nm','nm'],['booking-email','email'],['phone','phone']].forEach(([id,key])=>$('#'+id).oninput=()=>{S[key]=$('#'+id).value;sum()});
 const signedInEmail=currentUserEmail();if(signedInEmail){$('#booking-email').value=signedInEmail;S.email=signedInEmail;const accountName=signedInEmail.split('@')[0].replace(/[._-]+/g,' ');$('#nm').value=accountName.replace(/\b\w/g,c=>c.toUpperCase());S.nm=$('#nm').value}
-function prefillBooking(){const email=currentUserEmail();if(!email)return;if(!$('#booking-email').value){$('#booking-email').value=email;S.email=email}if(!$('#nm').value){const n=email.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());$('#nm').value=n;S.nm=n}sum()}
+function prefillBooking(){const email=currentUserEmail();if(!email)return;if(!$('#booking-email').value){$('#booking-email').value=email;S.email=email}if(!$('#nm').value){const n=sessionStorage.getItem('loamUserName')||email.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());$('#nm').value=n;S.nm=n}sum()}
 function sum(){const r=[['Crop',S.crop],['Location',S.loc],['Area',S.ar?S.ar+' acres':''],['Panel',S.panel],['Date',S.dt],['Name',S.nm],['Email',S.email]];
  $('#sm').innerHTML=r.map(x=>'<dt>'+safeText(x[0])+'</dt><dd>'+(x[1]?safeText(x[1]):'<span>Not set</span>')+'</dd>').join('')}
 let st=1;function show(){$$('.stp').forEach(s=>s.classList.toggle('on',+s.dataset.s===st));$('#pg').style.width=Math.min(st,3)*33.4+'%';
  $('#bb').style.visibility=st>1&&st<4?'visible':'hidden';$('#bn').textContent=st===3?'Submit request':'Continue';
  $('#ac').style.display=st===4?'none':'flex';$('.prog').style.display=st===4?'none':'block';if(st===4)$('#rid').textContent=S.id||'LL-'+Math.floor(1000+Math.random()*9000)}
 function renderBookingConfirmation(){const sampleId=S.id||sessionStorage.getItem('loamLastBookingId')||localStorage.getItem('loamLastBookingId'),job=readJobs().find(item=>item.id===sampleId);if(!job)return;S.id=job.id;const stage=Math.max(0,Math.min(STAGE_NAMES.length-1,Number(job.status)||0));$('#rid').textContent=job.id;$('#booking-track').querySelectorAll('i').forEach((segment,index)=>segment.classList.toggle('done',index<=stage));$('#booking-stage-note').textContent='Stage '+(stage+1)+' of '+STAGE_NAMES.length+': '+STAGE_NAMES[stage]}
-function startNewBooking(){st=1;S.id='';S.crop='Grain';S.panel='Standard Fertility Panel';['loc','ar','dt','phone'].forEach(id=>$('#'+id).value='');const email=currentUserEmail();$('#booking-email').value=email;S.email=email;const name=email?email.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()):'';$('#nm').value=name;S.nm=name;sessionStorage.removeItem('loamShowConfirmation');sessionStorage.removeItem('loamLastBookingId');localStorage.removeItem('loamLastBookingId');$$('[data-e]').forEach(el=>el.textContent='');$$('#crop button').forEach(b=>b.classList.toggle('on',b.textContent===S.crop));$$('.pn').forEach(b=>b.classList.toggle('on',b.querySelector('b')?.textContent===S.panel));sum();show()}
+function startNewBooking(){st=1;S.id='';S.crop='Grain';S.panel='Standard Fertility Panel';['loc','ar','dt','phone'].forEach(id=>$('#'+id).value='');const email=currentUserEmail();$('#booking-email').value=email;S.email=email;const name=sessionStorage.getItem('loamUserName')||(email?email.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()):'');$('#nm').value=name;S.nm=name;sessionStorage.removeItem('loamShowConfirmation');sessionStorage.removeItem('loamLastBookingId');localStorage.removeItem('loamLastBookingId');$$('[data-e]').forEach(el=>el.textContent='');$$('#crop button').forEach(b=>b.classList.toggle('on',b.textContent===S.crop));$$('.pn').forEach(b=>b.classList.toggle('on',b.querySelector('b')?.textContent===S.panel));sum();show()}
 $('#bb').onclick=()=>{st--;show()};
 $('#bn').onclick=async()=>{const e=$('[data-e="'+st+'"]');
  if(st===1&&!($('#loc').value.trim()))return e.textContent='Add your field location so the technician can find it.';
@@ -639,7 +734,22 @@ sum();if(st===4){show();renderBookingConfirmation()}
 const RD=[['pH','',6.5,6,7.5,4,9,'ok'],['Electrical conductivity','dS/m',0.42,0,1,0,2,'ok'],['Organic carbon','%',0.62,.5,.75,0,1.5,'ok'],['Nitrogen','kg/ha',248,280,560,0,800,'lo'],['Phosphorus','kg/ha',18,10,25,0,50,'ok'],['Potassium','kg/ha',210,110,280,0,500,'ok']],TG={ok:'In range',lo:'Low',hi:'High'};
 function drawReadings(values){const actual=values||Object.fromEntries(RD.map(r=>[r[0],r[2]]));$('#rds').innerHTML=RD.map(r=>{const p=v=>Math.max(0,Math.min(100,(v-r[5])/(r[6]-r[5])*100)).toFixed(1),v=Number(actual[r[0]]??r[2]),tag=v<r[3]?'lo':v>r[4]?'hi':'ok';
  return '<div class="rd"><div class="t"><b>'+r[0]+'</b><span>'+v+' <small>'+r[1]+'</small></span><em class="tag '+tag+'">'+TG[tag]+'</em></div><div class="bar"><i class="band" style="left:'+p(r[3])+'%;width:'+(p(r[4])-p(r[3])).toFixed(1)+'%"></i><i class="dot" data-v="'+p(v)+'"></i></div><small>Reference interval '+r[3]+' to '+r[4]+' '+r[1]+'</small></div>'}).join('')}
-function renderReport(){const mine=readJobs().filter(x=>normalizeEmail(x.email)===currentUserEmail()),j=currentJob()||mine.find(x=>Number(x.status)===4)||mine[0]||DEMO_JOBS[0],status=STAGE_NAMES[j.status]||'Requested';$('#reportSample').textContent=j.id;$('#reportCrop').textContent=j.crop;$('#reportPanel').textContent=j.panel.replace(' Panel','');$('#reportStatus').textContent=status;$('#reportStatus').style.color=j.status===4?'var(--acc)':'var(--clay)';document.querySelectorAll('#v-report .stages div').forEach((el,i)=>{el.classList.toggle('done',i<=j.status);el.classList.toggle('pending',i>j.status);el.classList.toggle('current',i===j.status)});if(j.readings)drawReadings(j.readings);else $('#rds').innerHTML='<p class="note">Lab results are pending. This sample will show its measurements after it reaches the lab and testing is complete.</p>'}
+const ADV={'pH':{lo:'Soil is acidic. Liming is often used to raise pH; confirm the rate with an agronomist.',hi:'Soil is alkaline. Some micronutrients may be less available; organic matter and an agronomist’s advice can help.'},'Electrical conductivity':{hi:'Salt level is high and may stress sensitive crops. Improve drainage and consider leaching with good-quality water.'},'Organic carbon':{lo:'Organic carbon is low. Compost, farmyard manure and crop residues build soil health over time.'},'Nitrogen':{lo:'Available nitrogen is low. Split nitrogen applications suited to the crop are commonly used.',hi:'Available nitrogen is high. Avoid extra nitrogen to reduce losses.'},'Phosphorus':{lo:'Available phosphorus is low. Use a phosphorus source as recommended for the crop.',hi:'Phosphorus is high. Phosphorus fertiliser is usually not needed this season.'},'Potassium':{lo:'Available potassium is low. Use a potassium source as recommended for the crop.',hi:'Potassium is high. Additional potassium is not needed now.'}};
+function prDate(v){const d=v?new Date(v):new Date();return isNaN(d)?safeText(v||''):d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}
+function buildPrintReport(j){const box=$('#printReport');if(!box||!j)return;const done=Number(j.status)===4&&j.readings,status=STAGE_NAMES[j.status]||'Requested';
+ const rows=done?RD.map(r=>{const v=Number(j.readings[r[0]]??r[2]),tag=v<r[3]?'lo':v>r[4]?'hi':'ok',p=x=>Math.max(0,Math.min(100,(x-r[5])/(r[6]-r[5])*100));
+  return {r,v,tag,row:'<tr><td><b>'+r[0]+'</b></td><td class="num"><b>'+v+'</b></td><td>'+(r[1]||'—')+'</td><td>'+r[3]+' – '+r[4]+'</td><td><span class="pr-bar"><i class="pr-band" style="left:'+p(r[3]).toFixed(1)+'%;width:'+(p(r[4])-p(r[3])).toFixed(1)+'%"></i><i class="pr-dot" style="left:'+p(v).toFixed(1)+'%"></i></span></td><td><span class="pr-tag pr-'+tag+'">'+TG[tag]+'</span></td></tr>'}}):[];
+ const out=rows.filter(x=>x.tag!=='ok'),okCount=rows.length-out.length;
+ const notes=out.map(x=>'<li><b>'+x.r[0]+' ('+x.v+(x.r[1]?' '+x.r[1]:'')+') is '+(x.tag==='lo'?'below':'above')+' the reference range.</b> '+((ADV[x.r[0]]||{})[x.tag]||'')+'</li>').join('');
+ const kv=[['Client',j.name],['Email',j.email],['Phone',j.phone],['Farm / field',j.farm],['Location',j.location],['Crop',j.crop],['Area',j.area?j.area+' acres':''],['Test panel',j.panel],['Collection date',prDate(j.date)],['Report status',status]].filter(x=>x[1]);
+ box.innerHTML='<header class="pr-head"><div class="pr-brand"><svg viewBox="0 0 36 36" width="42" height="42" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="#a3d900"/><path d="M18 24V15m0 3c-6 0-9-3-9-8 5 0 9 2 9 8Zm0-1c0-5 4-8 9-8 0 5-3 8-9 9ZM8 27h20m-16 3h12" fill="none" stroke="#26351a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>LoamLab</b><span>Soil Testing Laboratory</span></div></div><div class="pr-title"><h1>Soil Analysis Report</h1><dl><dt>Report no.</dt><dd>'+safeText(j.id)+'</dd><dt>Date issued</dt><dd>'+prDate()+'</dd></dl></div></header><div class="pr-strip"><i></i><i></i><i></i><i></i></div>'
+ +'<section class="pr-sec"><h2>Client and sample details</h2><dl class="pr-kv">'+kv.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+safeText(x[1])+'</dd></div>').join('')+'</dl></section>'
+ +(done?'<section class="pr-sec"><h2>Test results</h2><table class="pr-res"><thead><tr><th>Parameter</th><th class="num">Result</th><th>Unit</th><th>Reference range</th><th>Position</th><th>Status</th></tr></thead><tbody>'+rows.map(x=>x.row).join('')+'</tbody></table><p class="pr-small">Position bar: the green band is the reference range; the dark marker is the measured value.</p></section>'
+ +'<section class="pr-sec"><h2>Summary and interpretation</h2><p>'+okCount+' of '+rows.length+' measured parameters are within their reference range'+(out.length?'. The following need attention:':'.')+'</p>'+(notes?'<ul>'+notes+'</ul>':'<p>No parameter is outside its reference range for this sample.</p>')+'<p class="pr-small">Interpretation is general guidance. Confirm fertiliser and amendment rates with the laboratory or a local agronomist, considering the crop, soil type and field history.</p></section>'
+ :'<section class="pr-sec"><h2>Test results</h2><p class="pr-pending"><b>Results pending.</b> This sample is at the “'+status+'” stage. The measured results will appear here, and in your downloaded report, once testing is complete.</p></section>')
+ +'<footer class="pr-foot"><div class="pr-sign"><div><span></span>Analysed by</div><div><span></span>Authorised signatory</div></div><p>This report relates only to the sample received and tested. Reference ranges are general guidelines and may vary by crop and region. Report no. '+safeText(j.id)+' · Issued '+prDate()+' · LoamLab Soil Testing Laboratory.</p></footer>'}
+const prevTitle=document.title;$('#printBtn').onclick=()=>{const id=$('#reportSample').textContent;document.title='LoamLab Soil Report '+id;window.print()};addEventListener('afterprint',()=>{document.title=prevTitle});
+function renderReport(){const mine=readJobs().filter(x=>normalizeEmail(x.email)===currentUserEmail()),j=currentJob()||mine.find(x=>Number(x.status)===4)||mine[0];if(!j){['reportSample','reportCrop','reportPanel','reportStatus'].forEach(id=>$('#'+id).textContent='—');$('#reportStatus').style.color='';document.querySelectorAll('#v-report .stages div').forEach(el=>{el.classList.add('pending');el.classList.remove('done','current')});$('#rds').innerHTML='<p class="note">You have no soil tests yet. Book a test and your report will appear here.</p>';$('#printReport').innerHTML='';return}const status=STAGE_NAMES[j.status]||'Requested';$('#reportSample').textContent=j.id;$('#reportCrop').textContent=j.crop;$('#reportPanel').textContent=j.panel.replace(' Panel','');$('#reportStatus').textContent=status;$('#reportStatus').style.color=j.status===4?'var(--acc)':'var(--clay)';document.querySelectorAll('#v-report .stages div').forEach((el,i)=>{el.classList.toggle('done',i<=j.status);el.classList.toggle('pending',i>j.status);el.classList.toggle('current',i===j.status)});if(j.readings)drawReadings(j.readings);else $('#rds').innerHTML='<p class="note">Lab results are pending. This sample will show its measurements after it reaches the lab and testing is complete.</p>';buildPrintReport(j)}
 drawReadings();
 
 // ---- 3D background
@@ -668,7 +778,7 @@ try{
   grainClouds.forEach(cloud=>{const pointer=cloud.worldToLocal(mouseWorld.clone()),p=cloud.geometry.attributes.position.array,fade=cloud.geometry.attributes.aGrainFade.array,base=cloud.userData.base,velocity=cloud.userData.velocity;for(let j=0;j<p.length;j+=3){const dx=pointer.x-p[j],dy=pointer.y-p[j+1],dz=pointer.z-p[j+2],dist=Math.hypot(dx,dy);velocity[j]+=(base[j]-p[j] )*.00035;velocity[j+1]+=(base[j+1]-p[j+1])*.00035;velocity[j+2]+=(base[j+2]-p[j+2])*.00035;velocity[j]*=.9;velocity[j+1]*=.9;velocity[j+2]*=.9;p[j]+=velocity[j];p[j+1]+=velocity[j+1];p[j+2]+=velocity[j+2];base[j+2]-=.055;p[j+2]-=.055;if(base[j+2]<-16){const nx=(Math.random()-.5)*26,ny=-43+Math.random()*50;base[j]=p[j]=nx;base[j+1]=p[j+1]=ny;base[j+2]=p[j+2]=12}fade[j/3]=1-Math.min(.7,Math.hypot(p[j]-base[j],p[j+1]-base[j+1],p[j+2]-base[j+2])*.12)}cloud.geometry.attributes.position.needsUpdate=true;cloud.geometry.attributes.aGrainFade.needsUpdate=true});R.render(S3,C);requestAnimationFrame(f)})(0);
 }catch(e){$('#gl').style.display='none'}
 let booted=false;const boot=()=>{if(booted)return;booted=true;route()};setTimeout(boot,3000);
-fetch('/api/jobs',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Database unavailable');return r.json()}).then(async jobs=>{if(jobs.length){dbCache=jobs;dbSnap=snapOf(jobs)}else{dbCache=readJobs();await fetch('/api/jobs',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(dbCache)});dbSnap=snapOf(dbCache)}if(booted){if(view==='dashboard')renderDashboard();else if(view==='admin')renderAdmin();else if(view==='report')renderReport()}else boot()}).catch(()=>boot());
+fetch('/api/auth/me',{cache:'no-store'}).then(async r=>{if(r.ok){applySession((await r.json()).user);const jr=await fetch('/api/jobs',{cache:'no-store'});if(jr.ok){const jobs=await jr.json();dbCache=jobs;dbSnap=snapOf(jobs)}}else if(r.status===401){clearSession()}}).catch(()=>{}).finally(()=>boot());
 setInterval(syncJobsFromDatabase,2000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollNow()});window.addEventListener('focus',pollNow);window.addEventListener('pageshow',pollNow);window.addEventListener('online',pollNow);
 })();

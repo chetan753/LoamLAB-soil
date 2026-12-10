@@ -23,13 +23,7 @@ function getSql(res) {
   return neon(url);
 }
 
-async function ensureSchema(sql) {
-  await sql`CREATE TABLE IF NOT EXISTS loamlab_jobs (
-    id TEXT PRIMARY KEY,
-    data JSONB NOT NULL,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-  )`;
-}
+// Tables are created by _store.js on the first request.
+async function ensureSchema() {}
 
 module.exports = { getSql, ensureSchema };
